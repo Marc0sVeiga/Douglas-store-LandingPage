@@ -165,13 +165,8 @@
 .manifesto-paragraphs p {
   margin: 0;
   color: #222;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.manifesto-paragraphs p + p {
-  color: #303b43;
-  font-size: 0.875rem;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 @media (min-width: 768px) {
@@ -179,7 +174,7 @@
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     grid-template-areas:
       "founder heading"
-      "founder paragraphs";
+      "paragraphs paragraphs";
     align-content: center;
     align-items: center;
     column-gap: clamp(2rem, 5vw, 4rem);
@@ -188,8 +183,8 @@
   }
 
   .manifesto-title {
-    max-width: 13ch;
-    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    max-width: 10ch;
+    font-size: clamp(3rem, 6vw, 5.5rem);
   }
 
   .founder-card {
@@ -199,7 +194,15 @@
   }
 
   .manifesto-paragraphs {
-    max-width: 42rem;
+    max-width: none;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  .manifesto-paragraphs p {
+    font-size: 1.125rem;
+    line-height: 1.75;
   }
 }
 

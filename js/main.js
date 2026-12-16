@@ -62,7 +62,7 @@ const renderHero = () => {
     const figure = requireElement(".hero-figure", slideFragment);
 
     toggle.id = `hero-${category.id}`;
-    toggle.setAttribute("aria-label", category.label);
+    toggle.hidden = true;
     toggle.checked = category.id === content.defaultCategory;
 
     article.id = category.id;
@@ -125,22 +125,28 @@ const renderHero = () => {
     previous.append(createCarouselControl(previousCategory, "‹"));
     next.append(createCarouselControl(nextCategory, "›"));
 
-    const dot = document.createElement("label");
+    const dot = document.createElement("button");
+    dot.type = "button";
     dot.className = "carousel-dot";
-    dot.htmlFor = `hero-${category.id}`;
-    dot.append(
-      createTextElement("span", "visually-hidden", category.label),
-    );
+    dot.dataset.carouselTarget = category.id;
+    dot.setAttribute("aria-label", `Ir para ${category.label}`);
+    dot.setAttribute("aria-controls", category.id);
+    if (category.id === content.defaultCategory) {
+      dot.setAttribute("aria-current", "true");
+    }
     dots.append(dot);
   });
 
+  dots.setAttribute("role", "group");
   controls.replaceChildren(previous, dots, next);
 };
 
 const createCarouselControl = (category, symbol) => {
-  const control = document.createElement("label");
+  const control = document.createElement("button");
+  control.type = "button";
   control.className = "carousel-button";
-  control.htmlFor = `hero-${category.id}`;
+  control.dataset.carouselTarget = category.id;
+  control.setAttribute("aria-controls", category.id);
   control.setAttribute("aria-label", `Ir para ${category.label.toLowerCase()}`);
 
   const icon = document.createElement("span");
@@ -180,7 +186,10 @@ const renderLookbook = (items, grid) => {
 
 const renderCategoryLookbook = (category) => {
   const grid = requireElement("[data-category-lookbook-grid]");
-  const items = content.lookbook.filter((item) => item.category === category);
+  const items = content.lookbook.filter(
+    (item) =>
+      item.category === category || item.categories?.includes(category),
+  );
 
   renderLookbook(items, grid);
   if (items.length > 0) return;
@@ -223,15 +232,50 @@ const initHeroCarousel = () => {
   const slides = carousel?.querySelectorAll(".hero-slide-toggle");
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (!carousel || !slides?.length || reduceMotionQuery.matches) {
-    return;
-  }
+  if (!carousel || !slides?.length) return;
+
+  const controls = requireElement("[data-hero-controls]", carousel);
+  const panels = requireElement("[data-hero-panels]", carousel);
+  const syncCarouselControls = () => {
+    const selectedSlide = [...slides].find((slide) => slide.checked);
+    if (!selectedSlide) return;
+
+    controls.querySelectorAll(".carousel-dot").forEach((dot) => {
+      if (dot.dataset.carouselTarget === selectedSlide.id.replace(/^hero-/, "")) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  carousel.addEventListener("change", syncCarouselControls);
+  controls.addEventListener("click", (event) => {
+    const control = event.target.closest("button[data-carousel-target]");
+    if (!control) return;
+
+    const targetSlide = [...slides].find(
+      (slide) => slide.id === `hero-${control.dataset.carouselTarget}`,
+    );
+    if (!targetSlide || targetSlide.checked) return;
+
+    targetSlide.checked = true;
+    targetSlide.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  syncCarouselControls();
+
+  if (reduceMotionQuery.matches) return;
 
   const presentationTime = 7000;
   let autoplayId = null;
   let pointerInside = false;
   let focusInside = false;
-
+  const syncLiveMode = () => {
+    panels.setAttribute(
+      "aria-live",
+      pointerInside || focusInside || reduceMotionQuery.matches ? "polite" : "off",
+    );
+  };
   const stopAutoplay = () => {
     window.clearTimeout(autoplayId);
     autoplayId = null;
@@ -239,6 +283,7 @@ const initHeroCarousel = () => {
 
   const scheduleAutoplay = () => {
     stopAutoplay();
+    syncLiveMode();
     if (pointerInside || focusInside || document.hidden || reduceMotionQuery.matches) return;
 
     autoplayId = window.setTimeout(() => {
@@ -254,6 +299,7 @@ const initHeroCarousel = () => {
   carousel.addEventListener("mouseenter", () => {
     pointerInside = true;
     stopAutoplay();
+    syncLiveMode();
   });
   carousel.addEventListener("mouseleave", () => {
     pointerInside = false;
@@ -262,6 +308,7 @@ const initHeroCarousel = () => {
   carousel.addEventListener("focusin", () => {
     focusInside = true;
     stopAutoplay();
+    syncLiveMode();
   });
   carousel.addEventListener("focusout", () => {
     window.setTimeout(() => {
@@ -284,13 +331,24 @@ const initMobileNavigation = () => {
   if (!toggle || !menu || !backdrop || !closeButton) return;
 
   const mobileBreakpoint = window.matchMedia("(max-width: 1034px)");
+  const headerInner = toggle.closest(".header-inner");
+  const skipLink = document.querySelector(".skip-link");
+  const pageMain = document.querySelector("main");
+  const pageFooter = document.querySelector("[data-shared-footer]");
   const getFocusableElements = () => menu.querySelectorAll("a[href], button:not([disabled])");
+  const setPageInert = (isInert) => {
+    if (headerInner) headerInner.inert = isInert;
+    if (skipLink) skipLink.inert = isInert;
+    if (pageMain) pageMain.inert = isInert;
+    if (pageFooter) pageFooter.inert = isInert;
+  };
 
   const closeMenu = (returnFocus = true) => {
     if (menu.hidden) return;
 
     menu.hidden = true;
     backdrop.hidden = true;
+    setPageInert(false);
     toggle.setAttribute("aria-expanded", "false");
     document.body.classList.remove("menu-open");
 
@@ -300,6 +358,7 @@ const initMobileNavigation = () => {
   const openMenu = () => {
     menu.hidden = false;
     backdrop.hidden = false;
+    setPageInert(true);
     toggle.setAttribute("aria-expanded", "true");
     document.body.classList.add("menu-open");
     closeButton.focus();
@@ -337,7 +396,10 @@ const initMobileNavigation = () => {
   });
 
   mobileBreakpoint.addEventListener("change", (event) => {
-    if (!event.matches) closeMenu(false);
+    if (!event.matches && !menu.hidden) {
+      closeMenu(false);
+      document.querySelector(".desktop-navigation a")?.focus();
+    }
   });
 };
 

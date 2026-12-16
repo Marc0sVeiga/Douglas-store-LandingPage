@@ -24,16 +24,6 @@
   border: 0;
 }
 
-.hero-panels > .hero-slide-toggle {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -344,7 +334,7 @@
   color: #ffffff;
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 0.85rem 1.2rem;
@@ -372,6 +362,12 @@
 .btn-secondary {
   background: rgba(255, 255, 255, 0.2);
   color: var(--hero-text);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: #fff;
+  border-color: var(--hero-text);
 }
 
 .btn-arrow {
@@ -421,8 +417,8 @@
 .carousel-button {
   display: grid;
   place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid rgba(10, 10, 10, 0.38);
   border-radius: 50%;
   background: var(--hero-cyan-soft);
@@ -451,23 +447,23 @@
   display: none;
 }
 
-.hero-carousel:has(#hero-feminino:checked) .carousel-navigation--previous label[for="hero-acessorios"],
-.hero-carousel:has(#hero-feminino:checked) .carousel-navigation--next label[for="hero-masculino"] {
+.hero-carousel:has(#hero-feminino:checked) .carousel-navigation--previous button[data-carousel-target="acessorios"],
+.hero-carousel:has(#hero-feminino:checked) .carousel-navigation--next button[data-carousel-target="masculino"] {
   display: grid;
 }
 
-.hero-carousel:has(#hero-masculino:checked) .carousel-navigation--previous label[for="hero-feminino"],
-.hero-carousel:has(#hero-masculino:checked) .carousel-navigation--next label[for="hero-infantil"] {
+.hero-carousel:has(#hero-masculino:checked) .carousel-navigation--previous button[data-carousel-target="feminino"],
+.hero-carousel:has(#hero-masculino:checked) .carousel-navigation--next button[data-carousel-target="infantil"] {
   display: grid;
 }
 
-.hero-carousel:has(#hero-infantil:checked) .carousel-navigation--previous label[for="hero-masculino"],
-.hero-carousel:has(#hero-infantil:checked) .carousel-navigation--next label[for="hero-acessorios"] {
+.hero-carousel:has(#hero-infantil:checked) .carousel-navigation--previous button[data-carousel-target="masculino"],
+.hero-carousel:has(#hero-infantil:checked) .carousel-navigation--next button[data-carousel-target="acessorios"] {
   display: grid;
 }
 
-.hero-carousel:has(#hero-acessorios:checked) .carousel-navigation--previous label[for="hero-infantil"],
-.hero-carousel:has(#hero-acessorios:checked) .carousel-navigation--next label[for="hero-feminino"] {
+.hero-carousel:has(#hero-acessorios:checked) .carousel-navigation--previous button[data-carousel-target="infantil"],
+.hero-carousel:has(#hero-acessorios:checked) .carousel-navigation--next button[data-carousel-target="feminino"] {
   display: grid;
 }
 
@@ -489,9 +485,12 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
+  color: inherit;
   cursor: pointer;
   padding: 0;
   user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .carousel-dot::before {
@@ -504,25 +503,14 @@
   transition: width 220ms ease, background-color 220ms ease, transform 220ms ease;
 }
 
-.hero-carousel:has(#hero-feminino:checked) .carousel-dot[for="hero-feminino"]::before,
-.hero-carousel:has(#hero-masculino:checked) .carousel-dot[for="hero-masculino"]::before,
-.hero-carousel:has(#hero-infantil:checked) .carousel-dot[for="hero-infantil"]::before,
-.hero-carousel:has(#hero-acessorios:checked) .carousel-dot[for="hero-acessorios"]::before {
+.carousel-dot[aria-current="true"]::before {
   width: var(--hero-dot-size-active);
   border-radius: 999px;
   background: linear-gradient(90deg, #0b3fd9 0%, #6fe2ff 100%);
 }
 
-.hero-carousel:has(#hero-feminino:focus-visible) .carousel-dot[for="hero-feminino"] {
-  outline: 3px solid var(--hero-blue);
-  outline-offset: 4px;
-}
-
-.hero-carousel:has(#hero-masculino:focus-visible) .carousel-dot[for="hero-masculino"],
-.hero-carousel:has(#hero-infantil:focus-visible) .carousel-dot[for="hero-infantil"],
-.hero-carousel:has(#hero-acessorios:focus-visible) .carousel-dot[for="hero-acessorios"] {
-  outline: 3px solid var(--hero-blue);
-  outline-offset: 4px;
+.carousel-dot:focus-visible {
+  outline-offset: 2px;
 }
 
 .payment-strip {
@@ -648,11 +636,6 @@
   .hero-controls {
     padding-top: 0.9rem;
     padding-bottom: 0.8rem;
-  }
-
-  .carousel-button {
-    width: 2.6rem;
-    height: 2.6rem;
   }
 
   .payment-strip ul {

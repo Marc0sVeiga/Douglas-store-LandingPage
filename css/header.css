@@ -150,5 +150,6 @@
 }
 
 .desktop-whatsapp {
+  min-height: 44px;
   padding: 10px 20px;
 }

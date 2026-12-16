@@ -83,3 +83,28 @@ a {
   outline: 3px solid var(--color-active);
   outline-offset: 3px;
 }
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  transform: translateY(-150%);
+  border-radius: 0.5rem;
+  background: #0a0a0a;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}

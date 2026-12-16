@@ -32,9 +32,11 @@
   <body>
     <header class="site-header" data-shared-header></header>
     <noscript>
-      <p>Ative o JavaScript para visualizar as coleções e os produtos da loja.</p>
+      <p>
+        Ative o JavaScript para visualizar as coleções e os produtos da loja.
+      </p>
     </noscript>
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero-section" aria-label="Hero da Douglas Store">
         <div class="hero-decor hero-decor--one" aria-hidden="true"></div>
         <div class="hero-decor hero-decor--two" aria-hidden="true"></div>
@@ -92,13 +94,17 @@
 
             <div
               class="hero-controls"
+              role="group"
               aria-label="Controles do carrossel"
               data-hero-controls
             ></div>
           </div>
         </fieldset>
 
-        <div class="payment-strip" aria-label="Formas de pagamento aceitas">
+        <aside
+          class="payment-strip"
+          aria-label="Formas de pagamento aceitas"
+        >
           <ul>
             <li>
               <svg
@@ -191,7 +197,7 @@
               <span>PIX</span>
             </li>
           </ul>
-        </div>
+        </aside>
       </section>
 
       <section
@@ -224,8 +230,7 @@
             MANIFESTO // QUEM SOMOS
           </p>
           <h2 class="manifesto-title" id="manifesto-title">
-            DA RUA PARA O MUNDO: A VISÃO POR TRÁS DA
-            <span>DOUGLAS STORE</span>
+            DOUGLAS <span>STORE</span>
           </h2>
         </div>
 
@@ -262,15 +267,56 @@
 
         <div class="manifesto-paragraphs">
           <p>
-            Nascida no coração de Campo Grande - MS, a Douglas Store foi
-            idealizada para romper com o convencional. Combinamos a estética
-            bruta do asfalto, o peso das modelagens oversized e tecidos
-            encorpados de alta densidade com a elegância do corte sob medida.
+            Conheça nossa história Douglas Store: um sonho que se tornou
+            realidade Meu nome é Jonas Douglas, sou natural de Ponta Porã (MS) e
+            idealizador e proprietário da Douglas Store, localizada no bairro
+            Mata do Jacinto, em Campo Grande (MS). Minha trajetória profissional
+            sempre esteve ligada ao comércio e à paixão por trabalhar com
+            pessoas.
           </p>
           <p>
-            Cada peça desenvolvida carrega uma narrativa independente: cortes
-            autênticos, acabamentos industriais e a resistência necessária para
-            enfrentar o corre urbano diário sem perder a sofisticação.
+            Por mais de dez anos atuei como gerente de loja, construindo uma
+            carreira no varejo e adquirindo experiência em empresas como Anitta,
+            Gabriela Calçados, Studio Z, Estilo A e Hoover Calçados.
+          </p>
+          <p>
+            Sou formado em Direito e Pedagogia, com pós-graduação nas duas
+            áreas. Apesar da formação acadêmica, foi no comércio que descobri
+            uma das minhas maiores paixões: o atendimento ao público, a
+            oportunidade de conhecer pessoas, entender suas necessidades e
+            proporcionar boas experiências. Ao longo desses anos trabalhando
+            para outras empresas, fui acumulando conhecimento, enfrentando
+            desafios, desenvolvendo habilidades e alimentando um sonho: ter a
+            minha própria loja e colocar em prática tudo o que aprendi pelo
+            caminho. Foi assim que nasceu a Douglas Store.
+          </p>
+
+          <p>
+            Mais do que abrir um comércio, meu desejo era construir um espaço
+            onde as pessoas se sentissem bem recebidas e encontrassem variedade,
+            preços acessíveis e, acima de tudo, um atendimento próximo,
+            respeitoso e diferenciado. Inaugurada em 8 de março de 2022, Dia
+            Internacional da Mulher, a Douglas Store representa uma das maiores
+            realizações da minha vida. Em 2027, celebraremos cinco anos de uma
+            história construída com trabalho, dedicação, coragem e muito
+            aprendizado.
+          </p>
+          <p>
+            Escolhi o bairro Mata do Jacinto para fazer parte dessa caminhada e,
+            desde o início, criamos mais do que uma loja: construímos uma
+            relação de confiança, amizade e carinho com nossos clientes e com a
+            comunidade. A Douglas Store é a realização de um sonho que começou
+            muito antes de suas portas se abrirem. Ela é fruto de anos de
+            experiência, da crença no próprio potencial e da coragem de
+            empreender.
+          </p>
+          <p>
+            Hoje, cada cliente que entra em nossa loja faz parte dessa conquista
+            e me motiva a continuar melhorando, inovando e oferecendo sempre o
+            melhor. Minha maior satisfação não é apenas vender, mas fazer com
+            que cada pessoa se sinta valorizada e queira voltar. Seja
+            bem-vindo(a) à Douglas Store! Jonas Douglas Fundador e proprietário
+            da Douglas Store
           </p>
         </div>
       </section>
@@ -299,14 +345,21 @@
           comunidade diz sobre o atendimento e a durabilidade das nossas peças.
         </p>
 
-        <ul class="loja-fisica-testimonials" aria-label="Depoimentos de clientes">
+        <ul
+          class="loja-fisica-testimonials"
+          aria-label="Depoimentos de clientes"
+        >
           <li>
             <article class="testimonial-card">
               <header class="testimonial-header">
                 <span class="testimonial-avatar" aria-hidden="true">MS</span>
                 <div class="testimonial-identity">
                   <h3 class="testimonial-name">Milena Souza</h3>
-                  <span class="testimonial-rating" role="img" aria-label="Avaliação: 5 de 5 estrelas">
+                  <span
+                    class="testimonial-rating"
+                    role="img"
+                    aria-label="Avaliação: 5 de 5 estrelas"
+                  >
                     <span aria-hidden="true">★★★★★</span>
                   </span>
                 </div>
@@ -325,7 +378,11 @@
                 <span class="testimonial-avatar" aria-hidden="true">FM</span>
                 <div class="testimonial-identity">
                   <h3 class="testimonial-name">Fernanda Magalhães</h3>
-                  <span class="testimonial-rating" role="img" aria-label="Avaliação: 5 de 5 estrelas">
+                  <span
+                    class="testimonial-rating"
+                    role="img"
+                    aria-label="Avaliação: 5 de 5 estrelas"
+                  >
                     <span aria-hidden="true">★★★★★</span>
                   </span>
                 </div>
@@ -344,7 +401,11 @@
                 <span class="testimonial-avatar" aria-hidden="true">VS</span>
                 <div class="testimonial-identity">
                   <h3 class="testimonial-name">Vinícius Souza</h3>
-                  <span class="testimonial-rating" role="img" aria-label="Avaliação: 5 de 5 estrelas">
+                  <span
+                    class="testimonial-rating"
+                    role="img"
+                    aria-label="Avaliação: 5 de 5 estrelas"
+                  >
                     <span aria-hidden="true">★★★★★</span>
                   </span>
                 </div>

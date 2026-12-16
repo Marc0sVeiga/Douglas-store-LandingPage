@@ -36,8 +36,9 @@ window.renderSharedLayout = () => {
     </svg>`;
 
   header.innerHTML = `
+    <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
     <div class="header-inner">
-      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-navigation" data-menu-toggle>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobile-navigation" data-menu-toggle>
         <span></span><span></span><span></span>
       </button>
       <a class="brand" href="${getSitePath()}" aria-label="Douglas Store - início">
@@ -57,7 +58,7 @@ window.renderSharedLayout = () => {
         ${whatsappIcon}
       </a>
     </div>
-    <button class="menu-backdrop" type="button" aria-label="Fechar menu" data-menu-overlay hidden></button>
+    <div class="menu-backdrop" aria-hidden="true" data-menu-overlay hidden></div>
     <aside class="mobile-drawer" id="mobile-navigation" aria-label="Menu de navegação" aria-modal="true" role="dialog" data-mobile-menu hidden>
       <div class="drawer-header">
         <a class="brand drawer-brand" href="${getSitePath()}" aria-label="Douglas Store - início">
