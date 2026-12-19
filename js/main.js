@@ -211,8 +211,21 @@ const renderLookbook = (items, grid, enablePagination = false) => {
           : null;
       if (!button || !pagination.contains(button)) return;
 
-      currentPage = Number(button.dataset.lookbookPage);
+      const nextPage = Number(button.dataset.lookbookPage);
+      if (nextPage === currentPage) return;
+
+      currentPage = nextPage;
       renderPage();
+
+      grid
+        .querySelector(".lookbook-image-button")
+        ?.focus({ preventScroll: true });
+      grid.closest(".lookbook-section")?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
     });
     grid.after(pagination);
   }
@@ -295,10 +308,16 @@ const initLookbookLightbox = () => {
   closeButton.setAttribute("autofocus", "");
   closeButton.textContent = "×";
 
+  const buyLink = document.createElement("a");
+  buyLink.className = "lookbook-lightbox-buy";
+  buyLink.target = "_blank";
+  buyLink.rel = "noopener noreferrer";
+  buyLink.textContent = "Comprar pelo WhatsApp";
+
   const image = document.createElement("img");
   image.className = "lookbook-lightbox-image";
 
-  dialog.append(closeButton, image);
+  dialog.append(closeButton, image, buyLink);
   document.body.append(dialog);
 
   let activeTrigger = null;
@@ -315,6 +334,10 @@ const initLookbookLightbox = () => {
 
     image.src = thumbnail.currentSrc || thumbnail.src;
     image.alt = thumbnail.alt;
+    const message = `Olá! Tenho interesse neste produto: ${thumbnail.alt}\nImagem: ${image.src}`;
+    buyLink.href =
+      `https://wa.me/${content.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    buyLink.setAttribute("aria-label", `Comprar pelo WhatsApp: ${thumbnail.alt}`);
   };
 
   document.addEventListener("click", (event) => {

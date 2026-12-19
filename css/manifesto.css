@@ -206,6 +206,11 @@
     font-size: 1.125rem;
     line-height: 1.75;
   }
+
+  .manifesto-heading {
+    justify-self: end;
+    text-align: right;
+  }
 }
 
 @media (max-width: 360px) {
