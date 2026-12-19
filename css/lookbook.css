@@ -87,6 +87,36 @@
   transform: scale(1.03);
 }
 
+.lookbook-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.lookbook-pagination button {
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  place-items: center;
+  border: 1px solid var(--lookbook-blue);
+  border-radius: var(--lookbook-radius);
+  background: transparent;
+  color: var(--lookbook-blue);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.lookbook-pagination button:hover,
+.lookbook-pagination button[aria-current="page"] {
+  background: var(--lookbook-blue);
+  color: var(--color-white);
+}
+
 .lookbook-lightbox {
   position: fixed;
   inset: 0;
@@ -126,6 +156,7 @@
   max-height: calc(100vh - 5rem);
   max-height: calc(100dvh - 5rem);
   object-fit: contain;
+  touch-action: pan-y pinch-zoom;
   border-radius: 0.25rem;
   box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.35);
   animation: lookbook-lightbox-zoom-in 320ms cubic-bezier(0.2, 0.75, 0.25, 1)

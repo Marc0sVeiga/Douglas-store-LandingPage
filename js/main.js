@@ -179,14 +179,65 @@ const createLookbookItem = (item) => {
   return listItem;
 };
 
-const renderLookbook = (items, grid) => {
-  const fragment = document.createDocumentFragment();
+const renderLookbook = (items, grid, enablePagination = false) => {
+  const pageSize = enablePagination
+    ? 9
+    : items.length > 0
+      ? items.length
+      : 1;
+  const pageCount = Math.ceil(items.length / pageSize);
+  let currentPage = 1;
+  let pagination = null;
 
-  items.forEach((item) => {
-    fragment.append(createLookbookItem(item));
-  });
+  if (enablePagination && pageCount > 1) {
+    pagination = document.createElement("nav");
+    pagination.className = "lookbook-pagination";
+    pagination.setAttribute("aria-label", "Páginas do lookbook");
 
-  grid.replaceChildren(fragment);
+    for (let page = 1; page <= pageCount; page += 1) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.lookbookPage = String(page);
+      button.setAttribute("aria-label", `Página ${page} do lookbook`);
+      button.textContent = String(page);
+      if (page === currentPage) button.setAttribute("aria-current", "page");
+      pagination.append(button);
+    }
+
+    pagination.addEventListener("click", (event) => {
+      const button =
+        event.target instanceof Element
+          ? event.target.closest("button[data-lookbook-page]")
+          : null;
+      if (!button || !pagination.contains(button)) return;
+
+      currentPage = Number(button.dataset.lookbookPage);
+      renderPage();
+    });
+    grid.after(pagination);
+  }
+
+  const renderPage = () => {
+    const start = (currentPage - 1) * pageSize;
+    const fragment = document.createDocumentFragment();
+
+    items
+      .slice(start, start + pageSize)
+      .forEach((item) => fragment.append(createLookbookItem(item)));
+    grid.replaceChildren(fragment);
+
+    if (pagination) {
+      pagination.querySelectorAll("button[data-lookbook-page]").forEach((button) => {
+        if (Number(button.dataset.lookbookPage) === currentPage) {
+          button.setAttribute("aria-current", "page");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+    }
+  };
+
+  renderPage();
 };
 
 const renderCategoryLookbook = (category) => {
@@ -251,19 +302,61 @@ const initLookbookLightbox = () => {
   document.body.append(dialog);
 
   let activeTrigger = null;
-  document.addEventListener("click", (event) => {
-    const trigger = event.target.closest("[data-lookbook-image]");
-    if (!trigger) return;
+  let imageTriggers = [];
+  let activeImageIndex = -1;
+  let pointerStart = null;
 
-    const thumbnail = trigger.querySelector("img");
+  const showImage = (index) => {
+    activeImageIndex = (index + imageTriggers.length) % imageTriggers.length;
+    const thumbnail = imageTriggers[activeImageIndex].querySelector("img");
     if (!thumbnail) {
       throw new Error("A imagem do lookbook não foi encontrada.");
     }
 
-    activeTrigger = trigger;
     image.src = thumbnail.currentSrc || thumbnail.src;
     image.alt = thumbnail.alt;
+  };
+
+  document.addEventListener("click", (event) => {
+    const trigger =
+      event.target instanceof Element
+        ? event.target.closest("[data-lookbook-image]")
+        : null;
+    if (!trigger) return;
+
+    activeTrigger = trigger;
+    imageTriggers = [...document.querySelectorAll("[data-lookbook-image]")];
+    showImage(imageTriggers.indexOf(trigger));
     dialog.showModal();
+  });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    event.preventDefault();
+    showImage(activeImageIndex + (event.key === "ArrowRight" ? 1 : -1));
+  });
+
+  image.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0 || event.pointerType === "mouse") {
+      return;
+    }
+
+    pointerStart = { x: event.clientX, y: event.clientY };
+  });
+  image.addEventListener("pointerup", (event) => {
+    if (!pointerStart) return;
+
+    const deltaX = event.clientX - pointerStart.x;
+    const deltaY = event.clientY - pointerStart.y;
+    pointerStart = null;
+
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    showImage(activeImageIndex + (deltaX < 0 ? 1 : -1));
+  });
+  image.addEventListener("pointercancel", () => {
+    pointerStart = null;
   });
 
   closeButton.addEventListener("click", () => dialog.close());
@@ -273,6 +366,9 @@ const initLookbookLightbox = () => {
   dialog.addEventListener("close", () => {
     activeTrigger?.focus();
     activeTrigger = null;
+    imageTriggers = [];
+    activeImageIndex = -1;
+    pointerStart = null;
   });
 };
 
@@ -514,7 +610,11 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCategoryLookbook(categoryPage);
   } else {
     renderHero();
-    renderLookbook(content.lookbook, requireElement("[data-lookbook-grid]"));
+    renderLookbook(
+      content.lookbook,
+      requireElement("[data-lookbook-grid]"),
+      true,
+    );
     initHeroCarousel();
   }
 
