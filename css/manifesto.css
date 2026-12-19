@@ -201,13 +201,26 @@
   }
 
   .manifesto-title {
-    display: flex;
+    display: grid;
     max-width: none;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(34vw, 27rem)) minmax(
+        0,
+        1fr
+      );
+    column-gap: clamp(0.5rem, 2vw, 2rem);
     font-size: clamp(2rem, 4.5vw, 4rem);
     white-space: nowrap;
+  }
+
+  .manifesto-title-douglas {
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  .manifesto-title-store {
+    grid-column: 3;
+    justify-self: start;
   }
 
   .founder-card {
