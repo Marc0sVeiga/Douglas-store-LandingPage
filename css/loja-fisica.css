@@ -1,7 +1,6 @@
 .loja-fisica-section {
   --loja-fisica-cyan: #7df4ff;
   --loja-fisica-text: #e3e9fc;
-  --loja-fisica-border: #7df4ff;
 
   position: relative;
   isolation: isolate;
@@ -16,7 +15,6 @@
   gap: 0;
   overflow: hidden;
   padding: 2rem 1rem 2.5rem;
-  border: 1px solid var(--loja-fisica-border);
   background:
     linear-gradient(
       180deg,

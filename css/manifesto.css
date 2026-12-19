@@ -11,7 +11,6 @@
     "paragraphs";
   gap: 1.25rem;
   padding: 1.25rem 1rem;
-  border: 1px solid #9bdcf3;
   background: linear-gradient(180deg, #f7f5ff 0%, #d7f7ff 55%, #7fe5ff 100%);
 }
 
@@ -167,6 +166,9 @@
   color: #222;
   font-size: 1rem;
   line-height: 1.7;
+  hyphens: auto;
+  text-align: left;
+  text-indent: 1.5rem;
 }
 
 @media (min-width: 768px) {

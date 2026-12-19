@@ -11,7 +11,15 @@ const getSitePath = (path = "") => {
   }
 
   const basePath = `/${pathSegments.join("/")}${pathSegments.length ? "/" : ""}`;
-  return `${basePath}${path.replace(/^\.?\/+/, "")}`;
+  const normalizedPath = path.replace(/^\.?\/+/, "");
+  const localPath =
+    window.location.protocol === "file:" &&
+    (normalizedPath.endsWith("/") || !normalizedPath);
+  const destination = localPath
+    ? `${normalizedPath}index.html`
+    : normalizedPath;
+
+  return `${basePath}${destination}`;
 };
 
 window.douglasStorePath = getSitePath;

@@ -35,10 +35,8 @@ const renderNavigation = () => {
         : `${categoryPage ? window.douglasStorePath() : ""}#${item.anchor}`;
       link.textContent = item.label;
 
-      if (item.category) {
-        if (item.category === categoryPage) {
-          link.setAttribute("aria-current", "page");
-        }
+      if (item.category && item.category === categoryPage) {
+        link.setAttribute("aria-current", "page");
       }
 
       listItem.append(link);
@@ -163,13 +161,20 @@ const createLookbookItem = (item) => {
   const figure = document.createElement("figure");
   figure.className = "lookbook-card";
 
+  const imageButton = document.createElement("button");
+  imageButton.type = "button";
+  imageButton.className = "lookbook-image-button";
+  imageButton.dataset.lookbookImage = "";
+  imageButton.setAttribute("aria-label", `Ampliar imagem: ${item.alt}`);
+
   const image = document.createElement("img");
   image.src = window.douglasStorePath(item.src);
   image.alt = item.alt;
   image.loading = "lazy";
   image.decoding = "async";
 
-  figure.append(image);
+  imageButton.append(image);
+  figure.append(imageButton);
   listItem.append(figure);
   return listItem;
 };
@@ -225,6 +230,50 @@ const renderCategoryLookbook = (category) => {
   emptyState.append(heading, message, contactLink);
   listItem.append(emptyState);
   grid.append(listItem);
+};
+
+const initLookbookLightbox = () => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "lookbook-lightbox";
+  dialog.setAttribute("aria-label", "Visualização ampliada da imagem");
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "lookbook-lightbox-close";
+  closeButton.setAttribute("aria-label", "Fechar imagem ampliada");
+  closeButton.setAttribute("autofocus", "");
+  closeButton.textContent = "×";
+
+  const image = document.createElement("img");
+  image.className = "lookbook-lightbox-image";
+
+  dialog.append(closeButton, image);
+  document.body.append(dialog);
+
+  let activeTrigger = null;
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-lookbook-image]");
+    if (!trigger) return;
+
+    const thumbnail = trigger.querySelector("img");
+    if (!thumbnail) {
+      throw new Error("A imagem do lookbook não foi encontrada.");
+    }
+
+    activeTrigger = trigger;
+    image.src = thumbnail.currentSrc || thumbnail.src;
+    image.alt = thumbnail.alt;
+    dialog.showModal();
+  });
+
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    activeTrigger?.focus();
+    activeTrigger = null;
+  });
 };
 
 const initHeroCarousel = () => {
@@ -469,5 +518,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initHeroCarousel();
   }
 
+  initLookbookLightbox();
   initMobileNavigation();
 });

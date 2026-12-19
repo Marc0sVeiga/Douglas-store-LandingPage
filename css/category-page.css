@@ -44,7 +44,6 @@
 
 .category-lookbook-section {
   padding: var(--lookbook-padding);
-  border: 1px solid var(--lookbook-frame);
   background: var(--lookbook-bg);
 }
 
@@ -72,7 +71,6 @@
 
 .category-empty-state {
   padding: clamp(2rem, 8vw, 5rem) 1rem;
-  border: 1px solid var(--lookbook-frame);
   border-radius: var(--lookbook-radius);
   background: var(--color-white);
   text-align: center;
